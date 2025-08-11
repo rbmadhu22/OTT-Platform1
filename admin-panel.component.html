@@ -1,0 +1,327 @@
+<div class="min-h-screen bg-gray-900 text-white p-6">
+  <div class="container mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-3xl font-bold">Admin Panel</h2>
+      <button (click)="logout()" class="btn btn-invalid">Logout</button>
+    </div>
+
+    <div *ngIf="error" class="text-red-500 mb-4 text-center">{{ error }}</div>
+
+    <!-- Add Movie Form -->
+    <div class="bg-gray-800 p-6 rounded-lg mb-6" *ngIf="!editingMovie">
+      <h3 class="text-xl font-semibold mb-4">Add Movie</h3>
+      <form>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="title" class="block text-sm font-medium">Title</label>
+            <input
+              [(ngModel)]="newMovie.title"
+              name="title"
+              id="title"
+              type="text"
+              placeholder="Title"
+              class="input-field"
+              required
+            />
+          </div>
+          <div>
+            <label for="description" class="block text-sm font-medium">Description</label>
+            <input
+              [(ngModel)]="newMovie.description"
+              name="description"
+              id="description"
+              type="text"
+              placeholder="Description"
+              class="input-field"
+              required
+            />
+          </div>
+          <div class="flex flex-col">
+            <label for="image" class="block text-sm font-medium">Image File (jpg, png)</label>
+            <input
+              type="file"
+              name="image"
+              id="image"
+              accept="image/jpeg,image/png"
+              (change)="onFileChange($event, 'image')"
+              class="input-field"
+              required
+            />
+          </div>
+          <div class="flex flex-col">
+            <label for="video" class="block text-sm font-medium">Video File (mp4)</label>
+            <input
+              type="file"
+              name="video"
+              id="video"
+              accept="video/mp4"
+              (change)="onFileChange($event, 'video')"
+              class="input-field"
+              required
+            />
+          </div>
+          <div>
+            <label for="releaseDate" class="block text-sm font-medium">Release Date</label>
+            <input
+              [(ngModel)]="newMovie.releaseDate"
+              name="releaseDate"
+              id="releaseDate"
+              type="date"
+              placeholder="Release Date"
+              class="input-field"
+              required
+            />
+          </div>
+          <div>
+            <label for="category" class="block text-sm font-medium">Category</label>
+            <input
+              [(ngModel)]="newMovie.category"
+              name="category"
+              id="category"
+              type="text"
+              placeholder="Category"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="rating" class="block text-sm font-medium">Rating</label>
+            <input
+              [(ngModel)]="newMovie.rating"
+              name="rating"
+              id="rating"
+              type="number"
+              placeholder="Rating"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="isPremium" class="block text-sm font-medium">Premium</label>
+            <input
+              [(ngModel)]="newMovie.isPremium"
+              name="isPremium"
+              id="isPremium"
+              type="checkbox"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="amount" class="block text-sm font-medium">Amount (if Premium)</label>
+            <input
+              [(ngModel)]="newMovie.amount"
+              name="amount"
+              id="amount"
+              type="text"
+              placeholder="Amount"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="character1" class="block text-sm font-medium">Character 1</label>
+            <input
+              [(ngModel)]="newMovie.characters[0]"
+              name="character1"
+              id="character1"
+              type="text"
+              placeholder="Character 1"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="character2" class="block text-sm font-medium">Character 2</label>
+            <input
+              [(ngModel)]="newMovie.characters[1]"
+              name="character2"
+              id="character2"
+              type="text"
+              placeholder="Character 2"
+              class="input-field"
+            />
+          </div>
+        </div>
+        <div class="mt-4">
+          <button
+            type="button"
+            (click)="addMovie()"
+            class="btn btn-valid"
+          >
+            Add Movie
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Edit Movie Form -->
+    <div class="bg-gray-800 p-6 rounded-lg mb-6" *ngIf="editingMovie">
+      <h3 class="text-xl font-semibold mb-4">Edit Movie</h3>
+      <form>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="editTitle" class="block text-sm font-medium">Title</label>
+            <input
+              [(ngModel)]="editingMovie.title"
+              name="editTitle"
+              id="editTitle"
+              type="text"
+              placeholder="Title"
+              class="input-field"
+              required
+            />
+          </div>
+          <div>
+            <label for="editDescription" class="block text-sm font-medium">Description</label>
+            <input
+              [(ngModel)]="editingMovie.description"
+              name="editDescription"
+              id="editDescription"
+              type="text"
+              placeholder="Description"
+              class="input-field"
+              required
+            />
+          </div>
+          <div class="flex flex-col">
+            <label for="editImage" class="block text-sm font-medium">Image File (jpg, png)</label>
+            <input
+              type="file"
+              name="editImage"
+              id="editImage"
+              accept="image/jpeg,image/png"
+              (change)="onEditFileChange($event, 'image')"
+              class="input-field"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label for="editVideo" class="block text-sm font-medium">Video File (mp4)</label>
+            <input
+              type="file"
+              name="editVideo"
+              id="editVideo"
+              accept="video/mp4"
+              (change)="onEditFileChange($event, 'video')"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="editReleaseDate" class="block text-sm font-medium">Release Date</label>
+            <input
+              [(ngModel)]="editingMovie.releaseDate"
+              name="editReleaseDate"
+              id="editReleaseDate"
+              type="date"
+              placeholder="Release Date"
+              class="input-field"
+              required
+            />
+          </div>
+          <div>
+            <label for="editCategory" class="block text-sm font-medium">Category</label>
+            <input
+              [(ngModel)]="editingMovie.category"
+              name="editCategory"
+              id="editCategory"
+              type="text"
+              placeholder="Category"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="editRating" class="block text-sm font-medium">Rating</label>
+            <input
+              [(ngModel)]="editingMovie.rating"
+              name="editRating"
+              id="editRating"
+              type="number"
+              placeholder="Rating"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="editIsPremium" class="block text-sm font-medium">Premium</label>
+            <input
+              [(ngModel)]="editingMovie.isPremium"
+              name="editIsPremium"
+              id="editIsPremium"
+              type="checkbox"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="editAmount" class="block text-sm font-medium">Amount (if Premium)</label>
+            <input
+              [(ngModel)]="editingMovie.amount"
+              name="editAmount"
+              id="editAmount"
+              type="text"
+              placeholder="Amount"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="editCharacter1" class="block text-sm font-medium">Character 1</label>
+            <input
+              [(ngModel)]="editingMovie.characters[0]"
+              name="editCharacter1"
+              id="editCharacter1"
+              type="text"
+              placeholder="Character 1"
+              class="input-field"
+            />
+          </div>
+          <div>
+            <label for="editCharacter2" class="block text-sm font-medium">Character 2</label>
+            <input
+              [(ngModel)]="editingMovie.characters[1]"
+              name="editCharacter2"
+              id="editCharacter2"
+              type="text"
+              placeholder="Character 2"
+              class="input-field"
+            />
+          </div>
+        </div>
+        <div class="mt-4">
+          <button
+            type="button"
+            (click)="updateMovie()"
+            class="btn btn-valid"
+          >
+            Update Movie
+          </button>
+          <button
+            type="button"
+            (click)="editingMovie = null"
+            class="btn btn-invalid ml-2"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Movie List -->
+    <div class="bg-gray-800 p-6 rounded-lg">
+      <h3 class="text-xl font-semibold mb-4">Movies</h3>
+      <table class="w-full text-left">
+        <thead>
+          <tr class="bg-gray-700">
+            <th class="p-2">Title</th>
+            <th class="p-2">Description</th>
+            <th class="p-2">Category</th>
+            <th class="p-2">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let movie of movies" class="border-b border-gray-700">
+            <td class="p-2">{{ movie.title }}</td>
+            <td class="p-2">{{ movie.description }}</td>
+            <td class="p-2">{{ movie.category }}</td>
+            <td class="p-2">
+              <button (click)="editMovie(movie)" class="btn btn-valid mr-2">Edit</button>
+              <button (click)="deleteMovie(movie._id)" class="btn btn-invalid">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

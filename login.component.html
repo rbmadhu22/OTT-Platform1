@@ -1,0 +1,49 @@
+<div class="relative min-h-screen flex items-center justify-center login-background">
+  <div class="absolute inset-0 bg-black opacity-60"></div>
+  <div class="relative z-10 bg-gray-800 p-8 rounded-lg shadow-xl w-full max-w-md mx-auto">
+    <h2 class="text-2xl font-bold mb-6 text-center text-white">Login</h2>
+    <div *ngIf="error" class="text-red-500 mb-4 text-center">{{ error }}</div>
+    <form>
+      <div class="mb-4">
+        <input 
+          [(ngModel)]="email" 
+          name="email" 
+          type="email" 
+          placeholder="Email" 
+          class="input-field text-black bg-white border-gray-300 p-4 rounded w-full focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition" 
+          required 
+          (input)="validateInputs()"
+        />
+      </div>
+      <div class="mb-4">
+        <input 
+          [(ngModel)]="password" 
+          name="password" 
+          type="password" 
+          placeholder="Password" 
+          class="input-field text-black bg-white border-gray-300 p-4 rounded w-full focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition" 
+          required 
+          (input)="validateInputs()"
+        />
+      </div>
+      <button 
+        type="button" 
+        (click)="login()" 
+        class="btn w-full mb-4 flex items-center justify-center" 
+        [ngClass]="{'btn-valid': isValid, 'btn-invalid': !isValid}"
+      >
+        Login
+        <span class="btn-arrow ml-2">→</span>
+      </button>
+    </form>
+    <p class="text-center">
+      <a routerLink="/reset-password" class="text-blue-400 hover:underline">Forgot Password</a>
+    </p>
+    <p class="text-center">
+      Don't have an account? <a routerLink="/signup" class="text-blue-400 hover:underline">Sign Up</a>
+    </p>
+    <p class="text-center">
+      <a routerLink="/" class="text-blue-400 hover:underline">Back to Home</a>
+    </p>
+  </div>
+</div>

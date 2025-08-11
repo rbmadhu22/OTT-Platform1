@@ -1,0 +1,11 @@
+/* Remove any conflicting styles */
+h1, p {
+    transform: none !important;
+    opacity: unset !important;
+  }
+
+  .home-background {
+    background-image: url('/assets/background.jpg');
+    background-size: cover;
+    background-position: center;
+  }
